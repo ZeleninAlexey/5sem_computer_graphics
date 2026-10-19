@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{26f6d928-fe22-4fbf-bf16-2ef75075e263}</ProjectGuid>
+    <RootNamespace>lab2</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)/Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)/Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <VulkanSdkDir Condition="'$(VulkanSdkDir)'=='' and '$(VULKAN_SDK)'!=''">$(VULKAN_SDK)</VulkanSdkDir>
+    <VulkanSdkDir Condition="'$(VulkanSdkDir)'==''">C:/VulkanSDK/1.4.321.1</VulkanSdkDir>
+    <OutDir>$(ProjectDir)bin/$(Platform)/$(Configuration)/</OutDir>
+    <IntDir>$(ProjectDir)obj/$(Platform)/$(Configuration)/</IntDir>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ProjectDir)source;$(ProjectDir)vendor/glfw/include;$(ProjectDir)vendor/imgui;$(ProjectDir)vendor/imgui/backends;$(ProjectDir)vendor/vk-bootstrap/src;$(ProjectDir)vendor/vma/include;$(VulkanSdkDir)/Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_DEBUG;_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(VulkanSdkDir)/Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>vulkan-1.lib;gdi32.lib;user32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc11</LanguageStandard_C>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ProjectDir)source;$(ProjectDir)vendor/glfw/include;$(ProjectDir)vendor/imgui;$(ProjectDir)vendor/imgui/backends;$(ProjectDir)vendor/vk-bootstrap/src;$(ProjectDir)vendor/vma/include;$(VulkanSdkDir)/Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NDEBUG;_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;_USE_MATH_DEFINES;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(VulkanSdkDir)/Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>vulkan-1.lib;gdi32.lib;user32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="source/main.cpp" />
+    <ClCompile Include="source/application.cpp" />
+    <ClCompile Include="source/graphics_internal.cpp" />
+    <ClCompile Include="vendor/glfw/src/context.c" />
+    <ClCompile Include="vendor/glfw/src/init.c" />
+    <ClCompile Include="vendor/glfw/src/input.c" />
+    <ClCompile Include="vendor/glfw/src/monitor.c" />
+    <ClCompile Include="vendor/glfw/src/platform.c" />
+    <ClCompile Include="vendor/glfw/src/vulkan.c" />
+    <ClCompile Include="vendor/glfw/src/window.c" />
+    <ClCompile Include="vendor/glfw/src/egl_context.c" />
+    <ClCompile Include="vendor/glfw/src/osmesa_context.c" />
+    <ClCompile Include="vendor/glfw/src/null_init.c" />
+    <ClCompile Include="vendor/glfw/src/null_monitor.c" />
+    <ClCompile Include="vendor/glfw/src/null_window.c" />
+    <ClCompile Include="vendor/glfw/src/null_joystick.c" />
+    <ClCompile Include="vendor/glfw/src/win32_module.c" />
+    <ClCompile Include="vendor/glfw/src/win32_time.c" />
+    <ClCompile Include="vendor/glfw/src/win32_thread.c" />
+    <ClCompile Include="vendor/glfw/src/win32_init.c" />
+    <ClCompile Include="vendor/glfw/src/win32_joystick.c" />
+    <ClCompile Include="vendor/glfw/src/win32_monitor.c" />
+    <ClCompile Include="vendor/glfw/src/win32_window.c" />
+    <ClCompile Include="vendor/glfw/src/wgl_context.c" />
+    <ClCompile Include="vendor/imgui/imgui.cpp" />
+    <ClCompile Include="vendor/imgui/imgui_draw.cpp" />
+    <ClCompile Include="vendor/imgui/imgui_tables.cpp" />
+    <ClCompile Include="vendor/imgui/imgui_widgets.cpp" />
+    <ClCompile Include="vendor/imgui/imgui_demo.cpp" />
+    <ClCompile Include="vendor/imgui/backends/imgui_impl_glfw.cpp" />
+    <ClCompile Include="vendor/imgui/backends/imgui_impl_vulkan.cpp" />
+    <ClCompile Include="vendor/vk-bootstrap/src/VkBootstrap.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source/application.hpp" />
+    <ClInclude Include="source/graphics_internal.hpp" />
+    <ClInclude Include="source/scene.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="shaders/model.vert">
+      <Message>Compiling model.vert</Message>
+      <Command>if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+"$(VulkanSdkDir)/Bin/glslc.exe" "%(FullPath)" -o "$(OutDir)shaders/%(Filename)%(Extension).spv"</Command>
+      <Outputs>$(OutDir)shaders/%(Filename)%(Extension).spv</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="shaders/model.frag">
+      <Message>Compiling model.frag</Message>
+      <Command>if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+"$(VulkanSdkDir)/Bin/glslc.exe" "%(FullPath)" -o "$(OutDir)shaders/%(Filename)%(Extension).spv"</Command>
+      <Outputs>$(OutDir)shaders/%(Filename)%(Extension).spv</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)/Microsoft.Cpp.targets" />
+</Project>
