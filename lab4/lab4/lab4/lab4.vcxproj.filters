@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <ItemGroup>
+    <Filter Include="Source" />
+    <Filter Include="Headers" />
+    <Filter Include="Shaders" />
+    <Filter Include="Dependencies" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="source/main.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source/application.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="source/graphics_internal.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/context.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/init.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/input.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/monitor.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/platform.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/vulkan.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/window.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/egl_context.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/osmesa_context.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/null_init.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/null_monitor.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/null_window.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/null_joystick.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/win32_module.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/win32_time.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/win32_thread.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/win32_init.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/win32_joystick.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/win32_monitor.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/win32_window.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/glfw/src/wgl_context.c">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/imgui/imgui.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/imgui/imgui_draw.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/imgui/imgui_tables.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/imgui/imgui_widgets.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/imgui/imgui_demo.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/imgui/backends/imgui_impl_glfw.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/imgui/backends/imgui_impl_vulkan.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+    <ClCompile Include="vendor/vk-bootstrap/src/VkBootstrap.cpp">
+      <Filter>Dependencies</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="source/application.hpp">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="source/graphics_internal.hpp">
+      <Filter>Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="source/scene.hpp">
+      <Filter>Headers</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="shaders/model.vert">
+      <Filter>Shaders</Filter>
+    </CustomBuild>
+    <CustomBuild Include="shaders/model.frag">
+      <Filter>Shaders</Filter>
+    </CustomBuild>
+  </ItemGroup>
+</Project>
